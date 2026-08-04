@@ -1,0 +1,53 @@
+HOW TO RUN AND TEST THE FIXED SELECT CUTZ SYSTEM
+
+1. Copy SELECT_CUTZ_FIXED_WORKING_SYSTEM to:
+   C:\xampp\htdocs\
+
+2. Start XAMPP:
+   - Apache
+   - MySQL
+
+3. Import database:
+   http://localhost/phpmyadmin
+   Import database/selectcutz.sql
+
+4. Open website:
+   http://localhost/SELECT_CUTZ_FIXED_WORKING_SYSTEM/website/index.php
+
+IMPORTANT FIXES INCLUDED:
+- Anyone can browse Home, Services and Owner pages without logging in.
+- A customer must register/login before booking.
+- Any customer can register and then login using the same email/password.
+- Any admin can create an admin account using admin_register.php.
+- Booking now redirects to customer dashboard and displays immediately.
+- Admin dashboard displays all bookings from the database.
+- Mobile prototype displays services/bookings from the same database API.
+
+TEST CUSTOMER FLOW:
+1. Open Services without login.
+2. Click Book Appointment.
+3. You are taken to Login if not logged in.
+4. Register a customer.
+5. Login using the same email/password.
+6. Book an appointment.
+7. You are redirected to Customer Dashboard.
+8. The booking appears there.
+
+TEST ADMIN FLOW:
+1. Open login page.
+2. Select Admin.
+3. Use:
+   Username: admin
+   Password: admin123
+
+OR create another admin:
+http://localhost/SELECT_CUTZ_FIXED_WORKING_SYSTEM/website/admin_register.php
+
+DATABASE DEMO:
+1. After booking, open phpMyAdmin.
+2. Browse selectcutz.
+3. Check customers and bookings tables.
+4. The new customer and booking will show.
+
+MOBILE DEMO:
+http://localhost/SELECT_CUTZ_FIXED_WORKING_SYSTEM/mobile_app_prototype/index.html

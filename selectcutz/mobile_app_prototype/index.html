@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SELECT CUTZ Mobile </title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:#0b0b0b;
+color:white;
+}
+
+a{text-decoration:none}
+
+.gold{color:#d6a832}
+
+.mobile-shell{
+max-width:430px;
+margin:auto;
+min-height:100vh;
+background:#0b0b0b;
+border-left:1px solid #333;
+border-right:1px solid #333;
+}
+
+.topbar{
+background:#050505;
+border-bottom:1px solid #333;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:14px;
+padding:16px;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.brand-wrap{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.logo{
+width:76px;
+height:76px;
+border-radius:15px;
+object-fit:cover;
+border:2px solid #d6a832;
+}
+
+.brand h2{
+margin:0;
+font-size:26px;
+font-weight:bold;
+}
+
+.brand small{
+color:#d6a832;
+font-size:14px;
+}
+
+.header-login{
+background:#d6a832;
+color:#111;
+padding:10px 15px;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.nav{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+padding:12px;
+background:#111;
+border-bottom:1px solid #333;
+}
+
+.nav button{
+background:#171717;
+color:white;
+border:1px solid #333;
+border-radius:10px;
+padding:10px 5px;
+font-size:12px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.nav button.active{
+background:#d6a832;
+color:#111;
+}
+
+.screen{
+display:none;
+padding:22px;
+}
+
+.screen.active{display:block}
+
+.hero{
+min-height:330px;
+padding:32px 20px;
+background:
+linear-gradient(120deg,rgba(0,0,0,.93),rgba(20,20,20,.82)),
+url('../website/assets/uploads/classic fade.jpeg');
+background-size:cover;
+background-position:center;
+border-bottom:1px solid #333;
+}
+
+.hero h1{
+font-size:42px;
+line-height:1.1;
+margin:0;
+}
+
+.hero p{
+line-height:1.6;
+font-size:15px;
+color:#eee;
+}
+
+.btn{
+display:inline-block;
+background:#d6a832;
+color:#111;
+padding:13px 20px;
+border-radius:9px;
+font-weight:bold;
+border:0;
+cursor:pointer;
+margin-top:10px;
+}
+
+.btn.full{
+display:block;
+width:100%;
+text-align:center;
+}
+
+.btn.outline{
+background:transparent;
+color:#d6a832;
+border:1px solid #d6a832;
+}
+
+.card,.service-card,.box{
+background:#171717;
+border:1px solid #333;
+border-radius:18px;
+padding:20px;
+margin-bottom:18px;
+box-shadow:0 10px 28px rgba(0,0,0,.35);
+}
+
+.title{
+text-align:center;
+color:#d6a832;
+font-size:30px;
+margin:10px 0 24px;
+}
+
+.service-card img{
+width:100%;
+height:230px;
+object-fit:cover;
+border-radius:14px;
+margin-bottom:18px;
+}
+
+.service-card h2,.card h2{
+margin-top:0;
+font-size:23px;
+}
+
+.service-card p,.card p{
+line-height:1.5;
+}
+
+.price{
+color:#d6a832;
+font-weight:bold;
+font-size:25px;
+margin:12px 0;
+}
+
+input,select{
+width:100%;
+padding:13px;
+border-radius:8px;
+border:1px solid #444;
+background:#0c0c0c;
+color:white;
+margin:8px 0 15px;
+}
+
+label{
+color:#d6a832;
+font-weight:bold;
+}
+
+.badge{
+background:#eaf8ee;
+color:green;
+border-radius:20px;
+padding:6px 10px;
+font-weight:bold;
+display:inline-block;
+font-size:13px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-bottom:18px;
+}
+
+.stat{
+background:white;
+color:#111;
+border-radius:14px;
+padding:18px;
+text-align:center;
+}
+
+.stat b{
+font-size:28px;
+}
+
+.owner-img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:18px;
+margin-bottom:15px;
+}
+
+.footer{
+background:#050505;
+border-top:1px solid #333;
+padding:25px;
+text-align:center;
+}
+
+.footer p{
+line-height:1.5;
+}
+
+.small{
+color:#bbb;
+font-size:13px;
+}
+
+.notice{
+background:#122314;
+color:#92f1a4;
+border:1px solid #2b8d42;
+border-radius:12px;
+padding:12px;
+margin:12px 0;
+}
+
+.warning{
+background:#2b2111;
+color:#ffd891;
+border:1px solid #d6a832;
+border-radius:12px;
+padding:12px;
+margin:12px 0;
+}
+
+.table-card{
+overflow-x:auto;
+}
+
+.mobile-table{
+width:100%;
+border-collapse:collapse;
+background:white;
+color:#111;
+border-radius:12px;
+overflow:hidden;
+font-size:13px;
+}
+
+.mobile-table th,.mobile-table td{
+padding:10px;
+border-bottom:1px solid #eee;
+text-align:left;
+}
+
+.mobile-table th{
+background:#d6a832;
+}
+</style>
+</head>
+
+<body>
+
+<div class="mobile-shell">
+
+<header class="topbar">
+<div class="brand-wrap">
+<img class="logo" id="appLogo" src="../website/assets/uploads/logo.jpg" onerror="this.src='../website/assets/uploads/owner.jpeg'" alt="SELECT CUTZ Logo">
+<div class="brand">
+<h2 id="appName">SELECT CUTZ</h2>
+<small>Hair Salon</small>
+</div>
+</div>
+
+
+</header>
+
+<div class="nav">
+<button class="active" onclick="showScreen('home', this)">Home</button>
+<button onclick="showScreen('services', this)">Services</button>
+<button onclick="showScreen('owner', this)">Owner</button>
+<button onclick="showScreen('login', this)">Login</button>
+</div>
+
+<section id="home" class="screen active">
+<div class="hero">
+<h1>Look Good.<br><span class="gold">Feel Confident.</span></h1>
+<p>Customers can browse services without logging in. To book an appointment, customers must register or log in first.</p>
+<button class="btn" onclick="showScreen('book')">Book Appointment</button>
+<button class="btn outline" onclick="showScreen('services')">Browse Services</button>
+</div>
+</section>
+
+<section id="services" class="screen">
+<h1 class="title">Featured Services</h1>
+<div id="servicesList"></div>
+</section>
+
+<section id="owner" class="screen">
+<h1 class="title">Owner</h1>
+
+<div class="card">
+<img class="owner-img" id="ownerPhoto" src="../website/assets/uploads/owner.jpeg" alt="Owner">
+<h2 class="gold" id="ownerName">Meet Tshego</h2>
+<h3 id="ownerTitle">Founder & Professional Barber</h3>
+<p id="ownerBio">SELECT CUTZ is a modern barber and salon business dedicated to professional grooming and customer satisfaction.</p>
+</div>
+
+<div class="card">
+<h2 class="gold">Mission</h2>
+<p>To provide high-quality grooming services while delivering excellent customer service, convenience, and professionalism through digital solutions.</p>
+</div>
+
+<div class="card">
+<h2 class="gold">Vision</h2>
+<p>To become a trusted barber and salon brand that uses technology to improve appointment booking and customer management.</p>
+</div>
+</section>
+
+<section id="login" class="screen">
+<h1 class="title">Login</h1>
+
+<div class="box">
+<label>Account Type</label>
+<select id="accountType">
+<option value="customer">Customer</option>
+<option value="admin">Administrator</option>
+</select>
+
+<label>Email / Username</label>
+<input type="text" id="loginUsername" placeholder="Enter email or username">
+
+<label>Password</label>
+<input type="password" id="loginPassword" placeholder="Enter password">
+
+<button class="btn full" onclick="mobileLogin()">Login</button>
+
+<a href="../website/login.php" class="btn outline full">Open Website Login</a>
+<a href="../website/register.php" class="btn outline full">Register Customer</a>
+</div>
+
+<div id="loginMessage"></div>
+</section>
+
+<section id="book" class="screen">
+<h1 class="title">Book Appointment</h1>
+
+<div class="box">
+<label>Customer Name</label>
+<input id="customerName" placeholder="Enter customer name">
+
+<label>Select Service</label>
+<select id="serviceSelect"></select>
+
+<label>Date</label>
+<input type="date" id="bookingDate">
+
+<label>Time</label>
+<input type="time" id="bookingTime">
+
+<button class="btn full" onclick="confirmMobileBooking()">Confirm Booking</button>
+
+</div>
+
+<div id="confirmation"></div>
+</section>
+
+
+
+<section id="dashboard" class="screen">
+<h1 class="title">Customer Dashboard</h1>
+
+<div class="card">
+<h2>Booking Confirmation</h2>
+<p class="small">Bookings saved.</p>
+</div>
+
+<div id="bookingsList"></div>
+
+<div class="card">
+<h2 class="gold">Customer Actions</h2>
+<p>View booking confirmation</p>
+<p>View booking details</p>
+<p>Cancel appointments</p>
+<a class="btn full" href="../website/customer_dashboard.php">Open Web Customer Dashboard</a>
+</div>
+</section>
+
+<section id="admin" class="screen">
+<h1 class="title">Admin Dashboard</h1>
+
+<div class="stats">
+<div class="stat">Customers<br><b id="customerCount">0</b></div>
+<div class="stat">Bookings<br><b id="bookingCount">0</b></div>
+<div class="stat">Services<br><b id="serviceCount">0</b></div>
+<div class="stat">Revenue<br><b id="revenueCount">R0</b></div>
+</div>
+
+<div class="card">
+<h2 class="gold">Admin Functions</h2>
+<p>Manage services</p>
+<p>View bookings</p>
+<p>Communicate with customers</p>
+<p>View reports</p>
+<p>Update logo, owner and contact details</p>
+<a class="btn full" href="../website/admin_dashboard.php">Open Web Admin Dashboard</a>
+</div>
+
+<div id="adminBookings"></div>
+</section>
+
+<section id="reports" class="screen">
+<h1 class="title">Reports</h1>
+
+<div class="card">
+<h2 class="gold">Report Types</h2>
+<p>Service Popularity Report</p>
+<p>Customer Activity Report</p>
+<p>Booking Report</p>
+<p>Revenue Summary</p>
+<p>Loyalty Discount Report</p>
+</div>
+
+<div class="card table-card">
+<h2>Popular Services</h2>
+<div id="popularServices">Loading report...</div>
+</div>
+
+<div class="card table-card">
+<h2>Customer Activity</h2>
+<div id="customerActivity">Loading report...</div>
+</div>
+
+<a class="btn full" href="../website/reports.php">Open Web Reports</a>
+</section>
+
+<section id="contact" class="screen">
+<h1 class="title">Contact</h1>
+
+<div class="card">
+<h2 class="gold" id="contactName">SELECT CUTZ</h2>
+<p id="contactAddress">Container 12, 344 Francis Baard St, Pretoria Central, Pretoria, 0002, South Africa</p>
+<p id="contactPhone">Phone: +27 64 842 6381</p>
+<p id="contactEmail">Email: tshegofatso@gmail.com</p>
+<p id="contactHours">Hours: Mon - Sat: 08:00 - 18:00</p>
+<a class="btn full" href="https://maps.google.com/?q=12+344+Francis+Baard+St+Pretoria+Central+Pretoria+0002+South+Africa" target="_blank">View Location</a>
+</div>
+
+<button class="btn full" onclick="reloadData()">Refresh Database Data</button>
+</section>
+
+
+
+<footer class="footer">
+<h3 class="gold">SELECT CUTZ</h3>
+<p class="small">We pride ourselves on delivering quality workmanship, excellent customer care, and styles tailored to each client's needs.</p>
+<p class="small">Container 12, 344 Francis Baard St, Pretoria Central, Pretoria, 0002, South Africa</p>
+<p class="small">Phone: +27 64 842 6381</p>
+<p class="small">Email: tshegofatso@gmail.com</p>
+<p class="small">Hours: Mon - Sat: 08:00 - 18:00</p>
+
+<p class="small">© 2026 SELECT CUTZ. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<script>
+let servicesData = [];
+let bookingsData = [];
+let reportsData = {};
+let loggedInUser = null;
+
+function showScreen(id, btn){
+document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
+if(btn){ btn.classList.add('active'); }
+
+window.scrollTo(0,0);
+}
+
+function imagePath(path){
+if(!path){ return "../website/assets/uploads/owner.jpeg"; }
+return "../website/" + path.replaceAll("\\", "/");
+}
+
+function loadSettings(){
+fetch("../website/api/settings.php")
+.then(response => response.json())
+.then(site => {
+document.getElementById("appName").innerText = site.SiteName || "SELECT CUTZ";
+document.getElementById("contactName").innerText = site.SiteName || "SELECT CUTZ";
+
+document.getElementById("appLogo").src = imagePath(site.LogoPath || "assets/uploads/logo.jpg");
+document.getElementById("ownerPhoto").src = imagePath(site.OwnerPhoto || "assets/uploads/owner.jpeg");
+
+document.getElementById("ownerName").innerText = site.OwnerName || "Meet Tshego";
+document.getElementById("ownerTitle").innerText = site.OwnerTitle || "Founder & Professional Barber";
+document.getElementById("ownerBio").innerText = site.OwnerBio || "SELECT CUTZ is focused on professional grooming and customer satisfaction.";
+
+document.getElementById("contactAddress").innerText = site.Address || "Container 12, 344 Francis Baard St, Pretoria Central, Pretoria, 0002, South Africa";
+document.getElementById("contactPhone").innerText = "Phone: " + (site.ContactPhone || "+27 64 842 6381");
+document.getElementById("contactEmail").innerText = "Email: " + (site.ContactEmail || "tshegofatso@gmail.com");
+document.getElementById("contactHours").innerText = "Hours: " + (site.BusinessHours || "Mon - Sat: 08:00 - 18:00");
+})
+.catch(() => {});
+}
+
+function loadServices(){
+fetch("../website/api/services.php")
+.then(response => response.json())
+.then(data => {
+servicesData = data;
+document.getElementById("serviceCount").innerText = data.length;
+
+document.getElementById("servicesList").innerHTML = data.map(service => `
+<div class="service-card">
+<img src="${imagePath(service.ServiceImage)}" onerror="this.src='../website/assets/uploads/owner.jpeg'">
+<h2>${service.ServiceName}</h2>
+<p>${service.Description}</p>
+<p>Duration: ${service.Duration} minutes</p>
+<div class="price">R${service.Price}</div>
+<button class="btn" onclick="selectService('${service.ServiceID}')">Book Now</button>
+</div>
+`).join("");
+
+document.getElementById("serviceSelect").innerHTML = data.map(service => `
+<option value="${service.ServiceID}">
+${service.ServiceName} - R${service.Price}
+</option>
+`).join("");
+})
+.catch(() => {
+document.getElementById("servicesList").innerHTML =
+"<div class='card'>Services could not load.</div>";
+});
+}
+
+function loadBookings(){
+fetch("../website/api/bookings.php")
+.then(response => response.json())
+.then(data => {
+bookingsData = data;
+document.getElementById("bookingCount").innerText = data.length;
+
+let bookingHTML = data.length === 0
+? "<div class='card'>No bookings are currently stored in the database.</div>"
+: data.map(booking => `
+<div class="card">
+<h2>${booking.ServiceName}</h2>
+<p><b>Customer:</b> ${booking.FullName}</p>
+<p><b>Date:</b> ${booking.BookingDate}</p>
+<p><b>Time:</b> ${booking.BookingTime}</p>
+<p><span class="badge">${booking.BookingStatus}</span></p>
+<button class="btn outline" onclick="cancelBooking('${booking.BookingID}')">Cancel Appointment</button>
+</div>
+`).join("");
+
+document.getElementById("bookingsList").innerHTML = bookingHTML;
+document.getElementById("adminBookings").innerHTML = "<h2 class='gold'>Recent Bookings</h2>" + bookingHTML;
+})
+.catch(() => {
+document.getElementById("bookingsList").innerHTML =
+"<div class='card'>Bookings could not load.</div>";
+});
+}
+
+function loadReports(){
+fetch("../website/api/reports.php")
+.then(response => response.json())
+.then(data => {
+reportsData = data;
+
+document.getElementById("customerCount").innerText = data.summary.TotalCustomers || 0;
+document.getElementById("bookingCount").innerText = data.summary.TotalBookings || 0;
+document.getElementById("serviceCount").innerText = data.summary.TotalServices || servicesData.length;
+document.getElementById("revenueCount").innerText = "R" + Number(data.summary.TotalRevenue || 0).toFixed(0);
+
+document.getElementById("popularServices").innerHTML = `
+<table class="mobile-table">
+<tr><th>Service</th><th>Bookings</th><th>Revenue</th></tr>
+${data.popularServices.map(row => `
+<tr><td>${row.ServiceName}</td><td>${row.TotalBookings}</td><td>R${Number(row.Revenue).toFixed(0)}</td></tr>
+`).join("")}
+</table>`;
+
+document.getElementById("customerActivity").innerHTML = data.customerActivity.length === 0
+? "<p class='small'>No registered customers yet.</p>"
+: `<table class="mobile-table">
+<tr><th>Customer</th><th>Email</th><th>Bookings</th></tr>
+${data.customerActivity.map(row => `
+<tr><td>${row.FullName}</td><td>${row.Email}</td><td>${row.TotalBookings}</td></tr>
+`).join("")}
+</table>`;
+})
+.catch(() => {
+document.getElementById("popularServices").innerHTML = "<p>Reports could not load.</p>";
+});
+}
+
+function mobileLogin(){
+let type = document.getElementById("accountType").value;
+let username = document.getElementById("loginUsername").value.trim();
+let password = document.getElementById("loginPassword").value.trim();
+
+if(username === "" || password === ""){
+document.getElementById("loginMessage").innerHTML =
+"<div class='warning'>Please enter your login details.</div>";
+return;
+}
+
+loggedInUser = {type:type, username:username};
+
+if(type === "admin"){
+document.getElementById("loginMessage").innerHTML =
+"<div class='notice'>Administrator login selected. Redirecting to admin dashboard view.</div>";
+showScreen("admin");
+}
+else{
+document.getElementById("loginMessage").innerHTML =
+"<div class='notice'>Customer login selected. Redirecting to customer dashboard view.</div>";
+showScreen("dashboard");
+}
+}
+
+function selectService(id){
+document.getElementById("serviceSelect").value = id;
+showScreen("book");
+}
+
+function confirmMobileBooking(){
+let customer = document.getElementById("customerName").value || "Customer";
+let service = document.getElementById("serviceSelect").selectedOptions[0]?.text || "Selected Service";
+let date = document.getElementById("bookingDate").value || "Selected Date";
+let time = document.getElementById("bookingTime").value || "Selected Time";
+
+document.getElementById("confirmation").innerHTML = `
+<div class="card">
+<h2 class="gold">Booking Confirmation</h2>
+<p><b>Customer:</b> ${customer}</p>
+<p><b>Service:</b> ${service}</p>
+<p><b>Date:</b> ${date}</p>
+<p><b>Time:</b> ${time}</p>
+<p><span class="badge">Confirmation</span></p>
+</div>
+`;
+}
+
+function cancelBooking(bookingID){
+if(!confirm("Are you sure you want to cancel this booking?")){
+return;
+}
+
+let formData = new FormData();
+formData.append("booking_id", bookingID);
+
+fetch("../website/api/cancel_booking.php", {
+method: "POST",
+body: formData
+})
+.then(response => response.json())
+.then(data => {
+alert(data.message);
+loadBookings();
+loadReports();
+})
+.catch(() => {
+alert("Could not cancel booking. Please check the database connection.");
+});
+}
+
+function reloadData(){
+loadSettings();
+loadServices();
+loadBookings();
+loadReports();
+alert("Data refreshed successfully.");
+}
+
+loadSettings();
+loadServices();
+loadBookings();
+loadReports();
+</script>
+
+</body>
+</html>

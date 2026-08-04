@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SELECT CUTZ Mobile App</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+body{margin:0;background:#111;color:white;font-family:Arial}
+.phone{max-width:410px;margin:auto;min-height:100vh;background:#1b1b1b;padding:20px}
+.top{background:#d6a832;color:#111;padding:22px;border-radius:0 0 24px 24px;margin:-20px -20px 20px}
+.card{background:#252525;border:1px solid #333;border-radius:14px;padding:15px;margin:12px 0}
+.gold{color:#d6a832}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+    <div class="top">
+        <h2>SELECT CUTZ Mobile App</h2>
+        <p>Connected to the same MySQL database</p>
+    </div>
+
+    <h3 class="gold">Services From Database</h3>
+    <div id="services">Loading services...</div>
+
+    <h3 class="gold">Bookings From Database</h3>
+    <div id="bookings">Loading bookings...</div>
+</div>
+
+<script>
+fetch('http://localhost/selectcutz/website/api/services.php')
+.then(response => response.json())
+.then(data => {
+    document.getElementById('services').innerHTML = data.map(x =>
+        `<div class='card'>
+            <b>${x.ServiceName}</b><br>
+            R${x.Price}<br>
+            ${x.Description}
+        </div>`
+    ).join('');
+})
+.catch(error => {
+    document.getElementById('services').innerHTML =
+    '<p>Services could not load. Check Apache, MySQL and API path.</p>';
+});
+
+fetch('http://localhost/selectcutz/website/api/bookings.php')
+.then(response => response.json())
+.then(data => {
+    document.getElementById('bookings').innerHTML = data.map(x =>
+        `<div class='card'>
+            <b>${x.FullName}</b><br>
+            ${x.ServiceName}<br>
+            ${x.BookingDate} ${x.BookingTime}<br>
+            ${x.BookingStatus}
+        </div>`
+    ).join('');
+})
+.catch(error => {
+    document.getElementById('bookings').innerHTML =
+    '<p>Bookings could not load. Check Apache, MySQL and API path.</p>';
+});
+</script>
+
+</body>
+</html>

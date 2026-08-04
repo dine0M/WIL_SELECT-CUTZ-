@@ -1,0 +1,10 @@
+<?php
+session_start(); include 'db.php'; if(!isset($_SESSION['admin_id'])){header('Location: login.php');exit;} $msg='';
+if($_SERVER['REQUEST_METHOD']=='POST'){
+    $name=$_POST['name'];$desc=$_POST['desc'];$price=$_POST['price'];$dur=$_POST['duration'];$cat=$_POST['cat'];$image=$_POST['image'];
+    $s=$conn->prepare('INSERT INTO services(ServiceName,Description,Price,Duration,Category,ServiceImage) VALUES(?,?,?,?,?,?)');
+    $s->bind_param('ssdiss',$name,$desc,$price,$dur,$cat,$image); $s->execute(); $msg='<div class="alert">Service added.</div>';
+}
+if(isset($_GET['delete'])){$id=intval($_GET['delete']); $conn->query("DELETE FROM services WHERE ServiceID=$id");}
+$r=$conn->query('SELECT * FROM services');
+?><!DOCTYPE html><html><head><title>Manage Services</title><link rel="stylesheet" href="assets/css/style.css"></head><body><div class="layout"><aside><h2 class="gold">Admin</h2><a href="admin_dashboard.php">Dashboard</a><a class="active" href="manage_services.php">Manage Services</a><a href="site_settings.php">Logo & Owner</a><a href="reports.php">Reports</a><a href="logout.php">Logout</a></aside><main class="dash"><h1>Manage Services</h1><?php echo $msg; ?><div class="box"><form method="POST"><label>Service Name</label><input name="name" required><label>Description</label><textarea name="desc"></textarea><label>Price</label><input type="number" step="0.01" name="price" required><label>Duration</label><input type="number" name="duration" required><label>Category</label><input name="cat"><label>Image Path</label><input name="image" value="assets/uploads/haircut1.jpeg"><button class="btn">Add Service</button></form></div><br><table><tr><th>Image</th><th>Service</th><th>Price</th><th>Duration</th><th>Action</th></tr><?php while($row=$r->fetch_assoc()): ?><tr><td><img src="<?php echo e($row['ServiceImage']); ?>" style="width:70px;height:55px;object-fit:cover;border-radius:8px"></td><td><?php echo e($row['ServiceName']); ?></td><td>R<?php echo $row['Price']; ?></td><td><?php echo $row['Duration']; ?> mins</td><td><a href="?delete=<?php echo $row['ServiceID']; ?>">Delete</a></td></tr><?php endwhile; ?></table></main></div></body></html>

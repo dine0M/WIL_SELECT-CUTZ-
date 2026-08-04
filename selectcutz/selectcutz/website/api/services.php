@@ -1,0 +1,1 @@
+<?php header('Content-Type: application/json'); include '../db.php'; $r=$conn->query('SELECT ServiceID,ServiceName,Description,Price,Duration,ServiceImage FROM services'); $data=[]; while($row=$r->fetch_assoc()){$data[]=$row;} echo json_encode($data); ?>
